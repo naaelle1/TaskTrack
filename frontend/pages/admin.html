@@ -7,7 +7,7 @@
     <title>Admin Panel — Task Tracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
@@ -155,7 +155,7 @@
 </head>
 
 <body class="dashboard-body horizontal-layout">
-    <nav class="app-navbar">
+    <nav class="app-navbar liquid-surface" aria-label="Admin navigation">
         <div class="nav-left">
             <a href="dashboard.html" class="app-logo">
                 <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -167,7 +167,7 @@
             </a>
         </div>
         <div class="nav-right">
-            <button class="nav-action-btn" id="theme-toggle-btn" title="Toggle Theme"><i
+            <button class="nav-action-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle color theme"><i
                     class="fas fa-sun"></i></button>
             <div class="profile-dropdown-wrapper" id="profile-menu-trigger">
                 <div class="profile-avatar-sm admin-avatar">A</div>

@@ -7,7 +7,7 @@
     <title>Dashboard — Task Tracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
@@ -15,7 +15,7 @@
 
 <body class="dashboard-body horizontal-layout">
     <!-- NAVBAR (Sesuai image_4440f1.png) -->
-    <nav class="app-navbar">
+    <nav class="app-navbar liquid-surface" aria-label="Application navigation">
         <div class="nav-left">
             <a href="index.html" class="app-logo">
                 <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -33,9 +33,9 @@
             </div>
         </div>
         <div class="nav-right">
-            <button class="nav-action-btn" id="theme-toggle-btn" title="Toggle Theme"><i
+            <button class="nav-action-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle color theme"><i
                     class="fas fa-sun"></i></button>
-            <button class="nav-action-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+            <button class="nav-action-btn" title="Notifications" aria-label="Open notification preferences"><i class="fas fa-bell"></i></button>
             <!-- Dropdown Profile di Sebelah Kanan -->
             <div class="profile-dropdown-wrapper" id="profile-menu-trigger">
                 <div class="profile-avatar-sm">U</div>
@@ -56,8 +56,9 @@
     <!-- CONTENT WORKSPACE -->
     <main class="app-container">
         <!-- Hero Metrics Summary (Sesuai yang kurang tadi!) -->
-        <header class="dashboard-hero-summary">
+        <header class="dashboard-hero-summary liquid-surface">
             <div class="summary-left">
+                <span class="summary-eyebrow">YOUR WEEK AT A GLANCE</span>
                 <h1 class="welcome-title">Welcome back</h1>
                 <p class="welcome-subtitle">You have <span class="highlight-text" id="summary-pending-count">0
                         tasks</span> remaining for this week.</p>
@@ -76,13 +77,13 @@
         </header>
 
         <!-- Horizontal Pipeline Lanes -->
-        <section class="board-lane-container">
+        <section class="board-lane-container" id="task-board" aria-label="Task board">
             <!-- Diisi otomatis oleh JavaScript -->
         </section>
     </main>
 
     <!-- Floating Button Input Task -->
-    <button class="floating-action-button" id="open-add-modal" title="Create Task">+</button>
+    <button class="floating-action-button" id="open-add-modal" title="Create Task" aria-label="Create a new task"><i class="fas fa-plus"></i></button>
 
     <!-- MODAL: ADD TASK -->
     <div class="modal-overlay" id="add-task-modal">
@@ -234,6 +235,13 @@
         </div>
     </div>
 
+
+    <nav class="mobile-bottom-nav liquid-surface" aria-label="Mobile navigation">
+        <a href="dashboard.html" class="mobile-nav-item active" aria-current="page"><i class="fas fa-house"></i><span>Home</span></a>
+        <a href="#task-board" class="mobile-nav-item"><i class="fas fa-layer-group"></i><span>Tasks</span></a>
+        <button class="mobile-nav-create" data-open-add-task aria-label="Create task"><i class="fas fa-plus"></i></button>
+        <a href="profile.html" class="mobile-nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+    </nav>
     <script src="../js/app.js"></script>
 </body>
 

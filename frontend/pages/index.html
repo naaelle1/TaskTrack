@@ -7,14 +7,14 @@
     <title>Task Tracker — Navigate Your Academic Milestones</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body>
-    <nav class="navbar">
+<body class="landing-body">
+    <nav class="navbar liquid-surface" aria-label="Primary navigation">
         <div class="nav-container">
             <a href="index.html" class="app-logo">
                 <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -24,15 +24,12 @@
                 Task Tracker
             </a>
             <div class="nav-right">
-                <div class="nav-links" style="align-items: center; margin-right: 12px;">
-                    <a href="login.html"
-                        style="font-size: 0.95rem; font-weight: 500; padding: 6px 12px; color: var(--text-secondary); transition: color 0.2s;"
-                        onmouseover="this.style.color='var(--text-main)'"
-                        onmouseout="this.style.color='var(--text-secondary)'">Log In</a>
-                    <a href="register.html" class="btn-primary" style="padding: 8px 20px; font-size: 0.95rem;">Sign
-                        Up</a>
+                <div class="nav-links">
+                    <a href="#features" class="nav-text-link">Features</a>
+                    <a href="login.html" class="nav-text-link">Log In</a>
+                    <a href="register.html" class="btn-primary nav-cta">Sign Up</a>
                 </div>
-                <button class="nav-action-btn" id="theme-toggle-btn" title="Toggle Theme"><i
+                <button class="nav-action-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle color theme"><i
                         class="fas fa-sun"></i></button>
                 <button class="nav-hamburger-btn" aria-label="Open menu">
                     <span></span>
@@ -47,44 +44,80 @@
         </div>
     </nav>
 
-    <header class="hero-section">
+    <header class="hero-section" id="home">
+        <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
         <div class="hero-container">
-            <div class="hero-badge">Engineered for Academic Velocity</div>
-            <h1 class="hero-title">Optimize your pipeline. Command your tasks.</h1>
-            <p class="hero-subtitle">An ultra-minimalist, modular task management landscape built to elevate tracking
-                flow and eliminate project friction.</p>
-            <div class="hero-actions">
-                <a href="login.html" class="btn-primary btn-large">Enter Dashboard</a>
-                <a href="register.html" class="btn-secondary btn-large">Create Free Account</a>
+            <div class="hero-copy">
+                <div class="hero-badge"><span class="badge-pulse"></span> Built for calmer study days</div>
+                <h1 class="hero-title">Make every deadline feel <span>lighter.</span></h1>
+                <p class="hero-subtitle">Plan assignments, see what matters next, and finish the week with less noise.
+                    TaskTrack keeps your academic flow clear on every screen.</p>
+                <div class="hero-actions">
+                    <a href="register.html" class="btn-primary btn-large">Start tracking <i class="fas fa-arrow-right"></i></a>
+                    <a href="login.html" class="btn-secondary btn-large">Open dashboard</a>
+                </div>
+                <div class="hero-proof" aria-label="Product highlights">
+                    <span><i class="fas fa-check"></i> Free to start</span>
+                    <span><i class="fas fa-check"></i> Light &amp; dark mode</span>
+                </div>
+            </div>
+            <div class="hero-visual" data-tilt-surface aria-label="Preview of the TaskTrack dashboard">
+                <div class="glass-dashboard-card liquid-surface">
+                    <div class="preview-topbar">
+                        <div><span class="preview-eyebrow">TODAY</span><h2>Stay in your flow.</h2></div>
+                        <div class="preview-avatar">N</div>
+                    </div>
+                    <div class="preview-progress">
+                        <div class="preview-progress-copy"><span>Weekly progress</span><strong>72%</strong></div>
+                        <div class="preview-progress-track"><span></span></div>
+                    </div>
+                    <div class="preview-task-stack">
+                        <article class="preview-task preview-task-active">
+                            <span class="preview-task-icon"><i class="fas fa-book-open"></i></span>
+                            <div><strong>Research summary</strong><small>Human Computer Interaction</small></div>
+                            <span class="preview-time">Today</span>
+                        </article>
+                        <article class="preview-task">
+                            <span class="preview-task-icon soft"><i class="fas fa-code"></i></span>
+                            <div><strong>API documentation</strong><small>Software Engineering</small></div>
+                            <span class="preview-time">Fri</span>
+                        </article>
+                        <article class="preview-task">
+                            <span class="preview-task-icon done"><i class="fas fa-check"></i></span>
+                            <div><strong>Calculus exercises</strong><small>Completed</small></div>
+                            <span class="preview-time">Done</span>
+                        </article>
+                    </div>
+                </div>
+                <div class="floating-glass-pill pill-focus liquid-surface"><i class="fas fa-bolt"></i> Focus mode</div>
+                <div class="floating-glass-pill pill-done liquid-surface"><i class="fas fa-check"></i> 8 done</div>
             </div>
         </div>
     </header>
 
-    <section class="features-section">
+    <section class="features-section" id="features">
         <div class="section-container">
             <header class="section-header">
-                <h2 class="section-title">Designed for focus. Formed for speed.</h2>
-                <p class="section-subtitle">Everything you need to keep your courses, priorities, and codebases aligned
-                    under a sleek overview interface.</p>
+                <span class="section-kicker">YOUR STUDY COMPANION</span>
+                <h2 class="section-title">A clearer way to move through your week.</h2>
+                <p class="section-subtitle">The essentials stay close while everything else gets out of your way.</p>
             </header>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-columns"></i></div>
-                    <h3 class="feature-title">Horizontal Pipelines</h3>
-                    <p class="feature-text">Track your operations side-by-side without messy card boxes or nested view
-                        clutter.</p>
+                    <h3 class="feature-title">Adaptive task flow</h3>
+                    <p class="feature-text">A comfortable vertical flow on mobile that expands into a focused workspace on desktop.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-search"></i></div>
-                    <h3 class="feature-title">Fuzzy Search Keys</h3>
-                    <p class="feature-text">Locate any deadline, course string, or active note instantly with raw key
-                        matching filters.</p>
+                    <h3 class="feature-title">Find anything fast</h3>
+                    <p class="feature-text">Search titles, subjects, and priorities instantly without leaving your task board.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-moon"></i></div>
-                    <h3 class="feature-title">Universal Aesthetics</h3>
-                    <p class="feature-text">Switch contexts fluidly with a high-contrast theme system crafted for total
-                        visual adaptation.</p>
+                    <h3 class="feature-title">Comfort in every light</h3>
+                    <p class="feature-text">Accessible light and dark themes keep long planning sessions easy on your eyes.</p>
                 </div>
             </div>
         </div>
@@ -102,7 +135,7 @@
                     <span class="footer-logo-text">TaskTrack</span>
                 </div>
                 <p class="footer-tagline">Navigate your academic milestones.</p>
-                <p class="footer-credit">Crafted with passion by FlagKarbu Communtygit </p>
+                <p class="footer-credit">Crafted with care by FlagKarbu Community</p>
             </div>
             <div class="footer-right">
                 <div class="footer-section">

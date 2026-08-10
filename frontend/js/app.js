@@ -166,6 +166,7 @@ let activeSearchQuery = "";
 document.addEventListener("DOMContentLoaded", () => {
     loadPreferences();
     initGlobalUIListeners();
+    initLiquidMotion();
 
     // Auth Guard + Data Loading for protected pages
     const protectedPages = ["dashboard.html", "profile.html"];
@@ -356,6 +357,31 @@ function initGlobalUIListeners() {
         }
     });
 
+    // Mobile create action mirrors the desktop floating action button.
+    document.querySelectorAll("[data-open-add-task]").forEach(button => {
+        button.addEventListener("click", () => openModal("add-task-modal"));
+    });
+
+    // Deep-link to the create sheet from profile/mobile navigation.
+    const query = new URLSearchParams(window.location.search);
+    if (query.get("create") === "1" && document.getElementById("add-task-modal")) {
+        window.setTimeout(() => openModal("add-task-modal"), 180);
+        window.history.replaceState({}, "", window.location.pathname);
+    }
+
+    // Dismiss sheets with their scrim or the Escape key.
+    document.querySelectorAll(".modal-overlay").forEach(modal => {
+        modal.setAttribute("aria-hidden", modal.classList.contains("active") ? "false" : "true");
+        modal.addEventListener("click", event => {
+            if (event.target === modal) closeModal(modal.id);
+        });
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        const activeModal = document.querySelector(".modal-overlay.active");
+        if (activeModal) closeModal(activeModal.id);
+    });
+
     // Language Toggle Update Handler
     const langSelect = document.getElementById("language-selection");
     if (langSelect) {
@@ -384,12 +410,22 @@ function setupModalControls(openId, closeId, modalId) {
 
 function openModal(id) {
     const modal = document.getElementById(id);
-    if (modal) modal.classList.add("active");
+    if (!modal) return;
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    window.setTimeout(() => {
+        const firstControl = modal.querySelector("input:not([type='hidden']), textarea, select, button");
+        if (firstControl) firstControl.focus({ preventScroll: true });
+    }, 220);
 }
 
 function closeModal(id) {
     const modal = document.getElementById(id);
-    if (modal) modal.classList.remove("active");
+    if (!modal) return;
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".modal-overlay.active")) document.body.classList.remove("modal-open");
 }
 
 // Global Theme Custom Sync Engine
@@ -495,9 +531,10 @@ function populateLaneStack(stackId, laneTasks) {
         return;
     }
 
-    laneTasks.forEach(task => {
-        const card = document.createElement("div");
+    laneTasks.forEach((task, index) => {
+        const card = document.createElement("article");
         card.className = "task-card";
+        card.style.setProperty("--card-index", index);
         card.innerHTML = `
             <div class="task-card-top">
                 <div class="task-card-header">
@@ -509,7 +546,7 @@ function populateLaneStack(stackId, laneTasks) {
             </div>
             <div class="task-card-bottom">
                 <div class="task-deadline-info">Due: <strong>${task.deadline}</strong></div>
-                <span class="task-edit-btn" onclick="openEditTaskModal('${task.id}')">${t.edit_task}</span>
+                <button type="button" class="task-edit-btn" onclick="openEditTaskModal('${task.id}')" aria-label="${t.edit_task}: ${escapeHtml(task.title)}">${t.edit_task}</button>
             </div>
         `;
         stackContainer.appendChild(card);
@@ -658,6 +695,29 @@ function clearCompletedTasks() {
             alert("Gagal menghapus history dari server.");
             closeModal("clear-history-modal");
         });
+}
+
+function initLiquidMotion() {
+    const surface = document.querySelector("[data-tilt-surface]");
+    if (!surface || !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = null;
+    surface.addEventListener("pointermove", event => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+            const rect = surface.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            surface.style.setProperty("--tilt-x", (y * -5).toFixed(2) + "deg");
+            surface.style.setProperty("--tilt-y", (x * 5).toFixed(2) + "deg");
+        });
+    });
+    surface.addEventListener("pointerleave", () => {
+        if (frame) cancelAnimationFrame(frame);
+        surface.style.setProperty("--tilt-x", "0deg");
+        surface.style.setProperty("--tilt-y", "0deg");
+    });
 }
 
 function escapeHtml(str) {
