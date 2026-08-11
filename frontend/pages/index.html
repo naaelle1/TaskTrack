@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Tracker — Navigate Your Academic Milestones</title>
+    <title>TaskTrack — Deadlines, Without the Drama</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -27,7 +27,7 @@
                 <div class="nav-links">
                     <a href="#features" class="nav-text-link">Features</a>
                     <a href="login.html" class="nav-text-link">Log In</a>
-                    <a href="register.html" class="btn-primary nav-cta">Sign Up</a>
+                    <a href="register.html" class="btn-primary nav-cta">Get started</a>
                 </div>
                 <button class="nav-action-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle color theme"><i
                         class="fas fa-sun"></i></button>
@@ -45,80 +45,79 @@
     </nav>
 
     <header class="hero-section" id="home">
-        <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
         <div class="hero-container">
             <div class="hero-copy">
-                <div class="hero-badge"><span class="badge-pulse"></span> Built for calmer study days</div>
-                <h1 class="hero-title">Make every deadline feel <span>lighter.</span></h1>
-                <p class="hero-subtitle">Plan assignments, see what matters next, and finish the week with less noise.
-                    TaskTrack keeps your academic flow clear on every screen.</p>
+                <p class="hero-index"><span>01</span> Academic task tracker / Semester 2026</p>
+                <h1 class="hero-title">Deadlines,<br><span>without the drama.</span></h1>
+                <p class="hero-subtitle">See every assignment, report, and exam in one honest view—what is due, what
+                    matters, and what you have already finished.</p>
                 <div class="hero-actions">
-                    <a href="register.html" class="btn-primary btn-large">Start tracking <i class="fas fa-arrow-right"></i></a>
-                    <a href="login.html" class="btn-secondary btn-large">Open dashboard</a>
+                    <a href="register.html" class="btn-primary btn-large">Build my task board <i class="fas fa-arrow-right"></i></a>
+                    <a href="login.html" class="btn-secondary btn-large">I already have an account</a>
                 </div>
-                <div class="hero-proof" aria-label="Product highlights">
-                    <span><i class="fas fa-check"></i> Free to start</span>
-                    <span><i class="fas fa-check"></i> Light &amp; dark mode</span>
+                <div class="hero-note" aria-label="Product scope">
+                    <span>Assignments</span><span>Reports</span><span>Exams</span>
                 </div>
             </div>
-            <div class="hero-visual" data-tilt-surface aria-label="Preview of the TaskTrack dashboard">
-                <div class="glass-dashboard-card liquid-surface">
-                    <div class="preview-topbar">
-                        <div><span class="preview-eyebrow">TODAY</span><h2>Stay in your flow.</h2></div>
-                        <div class="preview-avatar">N</div>
-                    </div>
-                    <div class="preview-progress">
-                        <div class="preview-progress-copy"><span>Weekly progress</span><strong>72%</strong></div>
-                        <div class="preview-progress-track"><span></span></div>
-                    </div>
-                    <div class="preview-task-stack">
-                        <article class="preview-task preview-task-active">
-                            <span class="preview-task-icon"><i class="fas fa-book-open"></i></span>
-                            <div><strong>Research summary</strong><small>Human Computer Interaction</small></div>
-                            <span class="preview-time">Today</span>
-                        </article>
-                        <article class="preview-task">
-                            <span class="preview-task-icon soft"><i class="fas fa-code"></i></span>
-                            <div><strong>API documentation</strong><small>Software Engineering</small></div>
-                            <span class="preview-time">Fri</span>
-                        </article>
-                        <article class="preview-task">
-                            <span class="preview-task-icon done"><i class="fas fa-check"></i></span>
-                            <div><strong>Calculus exercises</strong><small>Completed</small></div>
-                            <span class="preview-time">Done</span>
-                        </article>
-                    </div>
+            <div class="hero-visual" data-tilt-surface aria-label="A three-dimensional preview of coursework in TaskTrack">
+                <div class="study-lens liquid-surface">
+                    <div class="course-sheet sheet-back" aria-hidden="true"><span>MAT-204</span><strong>Calculus II</strong></div>
+                    <div class="course-sheet sheet-middle" aria-hidden="true"><span>SE-310</span><strong>Software Engineering</strong></div>
+                    <article class="course-sheet sheet-front">
+                        <header class="sheet-header">
+                            <div><span class="course-code">HCI-221</span><p>Human Computer Interaction</p></div>
+                            <time datetime="2026-08-14">14 AUG</time>
+                        </header>
+                        <div class="sheet-body">
+                            <span class="sheet-label">NEXT DEADLINE</span>
+                            <h2>Research summary</h2>
+                            <p>Review three interface patterns and prepare a concise findings report.</p>
+                        </div>
+                        <ul class="sheet-checklist" aria-label="Task progress">
+                            <li class="done"><span></span>Collect references</li>
+                            <li class="done"><span></span>Draft key findings</li>
+                            <li><span></span>Submit final report</li>
+                        </ul>
+                        <footer class="sheet-footer"><span>2 of 3 complete</span><strong>HIGH PRIORITY</strong></footer>
+                    </article>
+                    <div class="lens-reflection" aria-hidden="true"></div>
                 </div>
-                <div class="floating-glass-pill pill-focus liquid-surface"><i class="fas fa-bolt"></i> Focus mode</div>
-                <div class="floating-glass-pill pill-done liquid-surface"><i class="fas fa-check"></i> 8 done</div>
+                <div class="floating-glass-pill pill-focus liquid-surface"><span class="status-dot"></span> 3 due this week</div>
+                <div class="floating-glass-pill pill-done liquid-surface"><strong>72%</strong> completed</div>
+                <div class="hero-figure-label" aria-hidden="true">FIG. 01 / COURSEWORK OVERVIEW</div>
             </div>
+        </div>
+        <div class="hero-marquee" aria-hidden="true">
+            <span>PLAN</span><i></i><span>PRIORITIZE</span><i></i><span>FINISH</span><i></i><span>REPEAT</span>
         </div>
     </header>
 
     <section class="features-section" id="features">
         <div class="section-container">
             <header class="section-header">
-                <span class="section-kicker">YOUR STUDY COMPANION</span>
-                <h2 class="section-title">A clearer way to move through your week.</h2>
-                <p class="section-subtitle">The essentials stay close while everything else gets out of your way.</p>
+                <span class="section-kicker">02 / THE WORKFLOW</span>
+                <h2 class="section-title">Less managing.<br>More finishing.</h2>
+                <p class="section-subtitle">Three useful decisions, kept visible.</p>
             </header>
             <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-columns"></i></div>
-                    <h3 class="feature-title">Adaptive task flow</h3>
-                    <p class="feature-text">A comfortable vertical flow on mobile that expands into a focused workspace on desktop.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-search"></i></div>
-                    <h3 class="feature-title">Find anything fast</h3>
-                    <p class="feature-text">Search titles, subjects, and priorities instantly without leaving your task board.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-moon"></i></div>
-                    <h3 class="feature-title">Comfort in every light</h3>
-                    <p class="feature-text">Accessible light and dark themes keep long planning sessions easy on your eyes.</p>
-                </div>
+                <article class="feature-card">
+                    <span class="feature-number">01</span>
+                    <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3 class="feature-title">See the whole week</h3>
+                    <p class="feature-text">Pending and completed work stays in one responsive board—vertical on mobile, side by side on desktop.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">02</span>
+                    <div class="feature-icon"><i class="fas fa-magnifying-glass"></i></div>
+                    <h3 class="feature-title">Find the next move</h3>
+                    <p class="feature-text">Search by title, course, or priority without digging through menus and nested projects.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">03</span>
+                    <div class="feature-icon"><i class="fas fa-circle-half-stroke"></i></div>
+                    <h3 class="feature-title">Work in your light</h3>
+                    <p class="feature-text">A legible light and dark interface that adapts without changing how the product works.</p>
+                </article>
             </div>
         </div>
     </section>
