@@ -8,9 +8,9 @@
 const t_dict = {
     en: {
         welcome_title: "Welcome back",
-        velocity: "Weekly Completion Velocity",
+        velocity: "Coursework completed",
         in_progress: "In Progress",
-        completed: "Completed Workspace",
+        completed: "Completed",
         create_task: "Create Task",
         task_title: "Task Title",
         subject: "Subject",
