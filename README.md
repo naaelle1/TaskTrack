@@ -12,7 +12,7 @@ Frontend responsif · REST API Flask · Turso/libSQL · Session Authentication
 
 ## 🎯 Latar Belakang
 
-TaskTrack tidak berawal dari ide startup atau tugas sekolah. Proyek ini bermula dari obrolan gabut tiga teman yang kebetulan sedang bersiap mengikuti kompetisi CTF dalam satu tim.
+TaskTrack tidak berawal dari ide startup atau tugas sekolah. Proyek ini bermula dari obrolan gabut tiga orang yang kebetulan sedang bersiap mengikuti kompetisi CTF dalam satu tim.
 
 Karena salah satu kategori yang ingin kami pelajari adalah **Web Exploitation**, kami merasa perlu memahami bagaimana aplikasi web dibuat dari dalam sebelum belajar membongkar atau mengujinya. Kami ingin melihat sendiri bagaimana tampilan frontend mengirim request, bagaimana backend memvalidasi data dan mengelola session, serta bagaimana informasi akhirnya disimpan ke database.
 
